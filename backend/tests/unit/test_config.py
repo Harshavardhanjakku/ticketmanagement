@@ -6,13 +6,13 @@ from app.config import database_uri_from_env
 def test_database_uri_is_built_from_environment_and_encodes_password(monkeypatch):
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.setenv("DATABASE_USER", "postgres")
-    monkeypatch.setenv("DATABASE_PASSWORD", "p@ss/word")
+    monkeypatch.setenv("DATABASE_PASSWORD", "test-value:/with-reserved-chars")
     monkeypatch.setenv("DATABASE_HOST", "localhost")
     monkeypatch.setenv("DATABASE_PORT", "5432")
     monkeypatch.setenv("DATABASE_NAME", "ticketmanagement")
 
     assert database_uri_from_env() == (
-        "postgresql+psycopg://postgres:p%40ss%2Fword@localhost:5432/ticketmanagement"
+        "postgresql+psycopg://postgres:test-value%3A%2Fwith-reserved-chars@localhost:5432/ticketmanagement"
     )
 
 
