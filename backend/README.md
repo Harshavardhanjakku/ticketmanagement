@@ -56,13 +56,13 @@ source code or print the password.
 ## Seed Development Data (Optional, Dev Only)
 
 ```bash
-SEED_ADMIN_PASSWORD='ChangeMe123!' \
-SEED_AGENT_PASSWORD='ChangeMe123!' \
-SEED_REQUESTER_PASSWORD='ChangeMe123!' \
 python3 seed.py
 ```
 
-`seed.py` refuses to run when `FLASK_ENV=production`.
+`seed.py` refuses to run when `FLASK_ENV=production`. If login access to the
+sample accounts is needed, set `SEED_ADMIN_PASSWORD`, `SEED_AGENT_PASSWORD`,
+and `SEED_REQUESTER_PASSWORD` through your local environment before running it;
+do not use shared or committed passwords.
 
 ## Run the Server
 
